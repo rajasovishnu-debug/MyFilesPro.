@@ -1,0 +1,8 @@
+      - name: Force Unzip Latest Project ZIP (if present)
+        run: |
+          ZIP_FILE=$(ls -t *.zip 2>/dev/null | head -n 1)
+          if [ -n "$ZIP_FILE" ]; then
+            rm -rf app/src
+            unzip -o "$ZIP_FILE" -d .
+          fi
+          
